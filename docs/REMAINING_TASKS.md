@@ -204,8 +204,8 @@
       `classic` 等の既定が `off` で plan approval / review freeze / state transition / reviewer scope の gate が立つ。既存の `aidlc-state.md` に Guard Policy 行が無い場合の `strict` 解決は `v2.11.3` の `resolveGuardPolicy` 読解で確認したが、実機での doctor / 監査出力は未検証（→ [20.4](../20-release-impact-2113.md)）
 - [x] **`v2.11.3` の team Unit 既知ギャップが安定版で閉じたと CHANGELOG が書くか追う**（2026-11-18 解決。実機未確認）—
       `v2.11.4` の CHANGELOG は、skipped stage の end-of-Unit 停止、merge question の clean pass 表示、claim checkout の変更記録の 3 件を閉じたと書く（→ [21 章](../21-release-impact-2114.md)）
-- [ ] **社内 CI / Runbook が v2.11.5 の互換性変更を前提にしているか — 未着手**
-      古い computer が新しい project を `config` で downgrade しない挙動、Unit pin の事前 conflict 検査、workspace-sync の誤入力拒否、plugin なし sync の exit 0、doctor JSON の warning 増加を確認する（→ [22.2](../22-release-impact-2115.md)）
+- [ ] **v2.11.5 のスクリプト互換条件を手順へ反映するか — 未確認**
+      通常 refresh の downgrade 防止と exit 5、Unit pin の事前 conflict 検査、workspace-sync の誤入力拒否、Claude Code / Codex CLI で plugin 未導入かつ compose 記録がない場合だけの sync exit 0、doctor JSON の warning 増加を確認する（→ [22.2](../22-release-impact-2115.md)）
 - [ ] **preview / main の `AIDLC_VERSION` が安定版と同じことによる誤認を防ぐ運用を決める**（2026-12-07 更新）—
       stable `v2.11.5`、最新 preview `v2.11.6-preview.20261206.1`、`origin/main`（同一の `00b1e064`）の version 定数がすべて `2.11.5`。調査・導入判断では tag / SHA を優先する（→ [22.1](../22-release-impact-2115.md)）
 

@@ -28,13 +28,13 @@ git diff --shortstat v2.11.5...00b1e064
 
 ## 22.2 運用・スクリプトへの影響
 
-1. **新しい project を古い computer が downgrade しない。** project の方が新しい場合、`aidlc config` は何も変更せず exit 5。`--json` では `status: action-needed`。computer を先に update するか、意図的に project を pin する。
+1. **通常の refresh では、新しい project を古い computer が downgrade しない。** project の方が新しい場合、対象の `aidlc config` は何も変更せず exit 5。`--json` では `status: action-needed`。computer を先に update するか、意図的に project を pin する。既存 pin、copy channel、`--from`、記録だけを書く `models` / `flags` / `runtime` / `providers` / `trust` は対象外。対話型 native では更新を確認してから同じ config を続行する。
 2. **`aidlc unit pin` は merge question の前に main との conflict を検査する。** conflict なら pin せず exit 1。git 2.38 未満では land 時の検査に残る。
 3. **`aidlc system workspace-sync` は `--help` / `-h` / `help` で変更しない。** 未対応の flag や stray word も拒否する。誤入力で clone や workspace file の生成が走らない。
 4. **plan / gate の回答が従来より保持される。** plan 名だけの回答、複数 stage の承認、strict での再審査後の承認、別 request の plan question が対象。複数 repository の plan question は対象 repository を示す。
 5. **team Unit の状態管理が補強される。** claim / merge / landing の board、`aidlc/.aidlc-unit-claim.json` の読み取り、main で送り返された Unit の pin が対象。
 6. **HTML knowledge は text 化して保存する。** Word / Confluence / Google Docs の export HTML を text と Markdown table へ変換する。既存 page は次回 sync で読み直す。
-7. **plugin 未導入時の sync は exit 0。** `no installed plugins; nothing to sync` になるため、従来の失敗を前提にした CI は見直す。
+7. **plugin なし sync の exit 0 は条件付き。** Claude Code / Codex CLI で plugin 未導入かつ compose 記録もない場合、`no installed plugins; nothing to sync` で exit 0 になる。一覧を取得できず compose 記録が残る場合や、他 host で folder を指定しない場合は引き続き exit 1 になりうる。
 8. **doctor --json の warning 数が増えうる。** git 未追跡の harness setup や Kiro の未知 agent model を数える。`ok` と exit code は不変だが、`status` は `warning` になりうる。
 
 ## 22.3 資産・監査の実測
