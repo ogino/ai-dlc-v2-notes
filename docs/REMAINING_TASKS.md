@@ -11,7 +11,7 @@
 - [ ] `docs/reference/*` 精読後のエンジン内部メモ追加
 - [ ] `docs/guide/agents/*.md`・`workshop-mode.md` が 2.5.11 時点で既に存在したか（新規追加か索引漏れか）の切り分け
 
-## 上流追従（2.11.3 まで同期済み）
+## 上流追従（2.12.0 まで同期済み）
 
 - [x] 上流 2.5.11 → 2.5.37 の差分反映（2026-08-05）
 - [x] 上流 2.5.37 → 2.5.62 の差分反映（2026-08-11）→ [11-release-impact-2562.md](../11-release-impact-2562.md)
@@ -25,6 +25,7 @@
 - [x] 上流 2.9.0 → 2.10.0 の差分反映（2026-09-24。**タグ `v2.9.0` → タグ `v2.10.0`（`2a883858`）で測定**）→ [19-release-impact-2100.md](../19-release-impact-2100.md)
 - [x] 上流 2.10.0 → 2.11.3 の差分反映（2026-11-05。**タグ `v2.10.0`（`2a883858`） → タグ `v2.11.3`（`a8721be3`）で測定**）→ [20-release-impact-2113.md](../20-release-impact-2113.md)
 - [x] 上流 2.11.3 → 2.11.4 の差分反映（2026-11-18。**タグ `v2.11.3`（`a8721be3`） → タグ `v2.11.4`（`61fdb122`）**。CHANGELOG と公開 API。資産数は未測定）→ [21-release-impact-2114.md](../21-release-impact-2114.md)
+- [x] 上流 2.11.5 → 2.12.0 の差分反映（2026-12-12。**タグ `v2.11.5`（`30d674ed`） → タグ `v2.12.0`（`a278ff75`）**。158 commits / 761 files / +112,240 −13,257）→ [23-release-impact-2120.md](../23-release-impact-2120.md)
 - [x] 上流 2.11.4 → 2.11.5 の差分反映（2026-12-07。**タグ `v2.11.4`（`61fdb122`） → タグ `v2.11.5`（`30d674ed`）**。93 commits / 298 files / +21,751 −2,604）→ [22-release-impact-2115.md](../22-release-impact-2115.md)
 - [ ] **追従フローの定例化** — 担当者と頻度を決める
   - **⚠ 2.7.2 で前提が一部変わった。** ネイティブ CLI に `aidlc update` / `aidlc version` /
@@ -39,7 +40,7 @@
     版定数も CHANGELOG も変えないコミットがあるため、**版だけを見ると取りこぼす**。
     ```bash
     # 本ノートが記録している同期地点（README / 各章の `基準:` 行）
-    last=30d674ed   # タグ v2.11.5（評価終点。2026-12-07 の preview と origin/main は同一の 00b1e064）
+    last=a278ff75   # タグ v2.12.0（評価終点。2026-12-12 の preview は da369941、origin/main は 1cab9fe4）
     # ⚠ 先に fetch する。`git ls-remote` は SHA を表示するだけで
     #    refs/remotes/origin/main を更新しないため、直後の log / diff が古い参照を見る
     git fetch origin main --tags
@@ -47,9 +48,9 @@
     # 差があれば、その範囲を調べる
     git log --oneline $last..origin/main
     git diff --stat $last..origin/main
-    # 2026-12-07 の記録値を再現する場合。origin/main ではなく記録済み SHA を使う
-    git rev-list --count v2.11.5..00b1e064
-    git diff --shortstat v2.11.5...00b1e064
+    # 2026-12-12 の記録値を再現する場合。origin/main ではなく記録済み SHA を使う
+    git rev-list --count v2.12.0..1cab9fe4
+    git diff --shortstat v2.12.0...1cab9fe4
     ```
   - 版・リリース状態の確認は**補助**として次を併用する:
     `rg 'AIDLC_VERSION' core/tools/aidlc-version.ts` ／ CHANGELOG の差分 ／
@@ -199,28 +200,28 @@
       `git merge-base --is-ancestor 52da70ad <tag>` で修正の有無を確認する）
 
 - [ ] **🔴 `v2.11.3` の native binary が Bun 1.4.4 であることと、CVE-2026-111497 対応が導入環境で実際に反映されるかを確かめる**（2026-11-05 追加）—
-      `v2.11.2` 以前の native `aidlc` は該当 Bun 内 Brotli decoder を内包する可能性。Bun 個別更新では native binary は更新されない。CVE 対応の最初の安定版は `2.11.3`、現行の固定先は `aidlc update` / `aidlc config --pin 2.11.5`（→ [20.3](../20-release-impact-2113.md) / [22 章](../22-release-impact-2115.md)）
+      `v2.11.2` 以前の native `aidlc` は該当 Bun 内 Brotli decoder を内包する可能性。Bun 個別更新では native binary は更新されない。CVE 対応の最初の安定版は `2.11.3`、現行の固定先は `aidlc update` / `aidlc config --pin 2.12.0`（→ [20.3](../20-release-impact-2113.md) / [23 章](../23-release-impact-2120.md)）
 - [ ] **`v2.11.0` 以降の Guard Policy 出荷既定 off が実プロジェクトで想定通りか確かめる**（2026-11-05 追加）—
       `classic` 等の既定が `off` で plan approval / review freeze / state transition / reviewer scope の gate が立つ。既存の `aidlc-state.md` に Guard Policy 行が無い場合の `strict` 解決は `v2.11.3` の `resolveGuardPolicy` 読解で確認したが、実機での doctor / 監査出力は未検証（→ [20.4](../20-release-impact-2113.md)）
 - [x] **`v2.11.3` の team Unit 既知ギャップが安定版で閉じたと CHANGELOG が書くか追う**（2026-11-18 解決。実機未確認）—
       `v2.11.4` の CHANGELOG は、skipped stage の end-of-Unit 停止、merge question の clean pass 表示、claim checkout の変更記録の 3 件を閉じたと書く（→ [21 章](../21-release-impact-2114.md)）
-- [ ] **v2.11.5 のスクリプト互換条件を手順へ反映するか — 未確認**
-      通常 refresh の downgrade 防止と exit 5、Unit pin の事前 conflict 検査、workspace-sync の誤入力拒否、Claude Code / Codex CLI で plugin 未導入かつ compose 記録がない場合だけの sync exit 0、doctor JSON の warning 増加を確認する（→ [22.2](../22-release-impact-2115.md)）
-- [ ] **preview / main の `AIDLC_VERSION` が安定版と同じことによる誤認を防ぐ運用を決める**（2026-12-07 更新）—
-      stable `v2.11.5`、最新 preview `v2.11.6-preview.20261206.1`、`origin/main`（同一の `00b1e064`）の version 定数がすべて `2.11.5`。調査・導入判断では tag / SHA を優先する（→ [22.1](../22-release-impact-2115.md)）
+- [ ] **v2.12.0 のスクリプト互換条件を手順へ反映するか — 未確認**
+      2.12 で始めた remote / 複数 repository の team work、`aidlc unit share` の exit 0、更新後の最初の chat による refresh、`aidlc/.aidlc-engine/` への移動、`url` のない `repos.json` の exit 2、欠けた release files の repair exit 0、project 外 plugin sync の exit 0、doctor の warning / exit 変化を確認する（→ [23.2](../23-release-impact-2120.md)）
+- [ ] **preview / main の `AIDLC_VERSION` が安定版と同じことによる誤認を防ぐ運用を決める**（2026-12-12 更新）—
+      stable `v2.12.0`、最新 preview `v2.12.1-preview.20261211.1`（`da369941`）、`origin/main`（`1cab9fe4`）の version 定数がすべて `2.12.0`。調査・導入判断では tag / SHA を優先する（→ [23.1](../23-release-impact-2120.md)）
 
-> **📌 2026-12-07 時点の上流（安定区間は追従済み）**
+> **📌 2026-12-12 時点の上流（安定区間は追従済み）**
 >
 > | 項目 | 値 |
 > |---|---|
-> | Latest | **`v2.11.5`**（`30d674ed`、2026-11-25 公開） |
-> | `origin/main` HEAD | `00b1e064`（2026-12-06 08:48 UTC。最新 preview と同一。`v2.11.5` から 126 commits 先行） |
-> | preview | `v2.11.6-preview.20261206.1`（`00b1e064`、2026-12-06。`origin/main` と同一） |
-> | 本区間（タグ `v2.11.4` → タグ `v2.11.5`） | **93 commits / 298 files / +21,751 −2,604** |
-> | `AIDLC_VERSION` | stable / preview / origin/main とも **`2.11.5`** |
+> | Latest | **`v2.12.0`**（`a278ff75`、2026-12-09 公開） |
+> | `origin/main` HEAD | `1cab9fe4`（2026-12-11 22:26 UTC。最新 preview から 4 commits 先行。`v2.12.0` から 34 commits 先行） |
+> | preview | `v2.12.1-preview.20261211.1`（`da369941`、2026-12-11。`origin/main` とは別） |
+> | 本区間（タグ `v2.11.5` → タグ `v2.12.0`） | **158 commits / 761 files / +112,240 −13,257** |
+> | `AIDLC_VERSION` | stable / preview / origin/main とも **`2.12.0`** |
 > | team Unit の v2.11.3 ギャップ | **CHANGELOG 上は `v2.11.4` で解消。実機未確認** |
 >
-> **この区間の追従は [22 章](../22-release-impact-2115.md) で完了した。**
+> **この区間の追従は [23 章](../23-release-impact-2120.md) で完了した。**
 
 > **📌 2026-09-24 時点の上流（本区間は追従済み）**
 >
